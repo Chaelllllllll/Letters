@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>💖 Love Letters & Memories 💖</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Floating Hearts Background -->
+    <div class="hearts-container" id="heartsContainer"></div>
+    
+    <!-- Header -->
+    <header class="header">
+        <h1 class="main-title">💕 Love Letters & Memories 💕</h1>
+        <p class="subtitle">Share your heart and create beautiful memories</p>
+    </header>
+
+    <!-- Navigation Tabs -->
+    <div class="tabs-container">
+        <button class="tab-btn active" data-tab="letters">💌 Love Letters</button>
+        <button class="tab-btn" data-tab="photobooth">📸 Photo Booth</button>
+    </div>
+
+    <!-- Main Container -->
+    <div class="container">
+        
+        <!-- Love Letters Section -->
+        <div class="section active" id="lettersSection">
+            <!-- Add New Letter Button -->
+            <button class="add-letter-btn" id="addLetterBtn">
+                ✨ Write a Love Letter ✨
+            </button>
+
+            <!-- Letters Grid -->
+            <div class="letters-grid" id="lettersGrid">
+                <!-- Letter cards will be dynamically added here -->
+            </div>
+        </div>
+
+        <!-- Photo Booth Section -->
+        <div class="section" id="photoboothSection">
+            <div class="photobooth-container">
+                <h2 class="section-title">📸 Create Your Photo Memory</h2>
+                <p class="section-description">Upload a photo and choose a cute frame!</p>
+                
+                <!-- Upload Area -->
+                <div class="upload-area" id="uploadArea">
+                    <input type="file" id="photoInput" accept="image/*" hidden>
+                    <div class="upload-placeholder" id="uploadPlaceholder">
+                        <span class="upload-icon">📷</span>
+                        <p>Click to upload a photo</p>
+                    </div>
+                    <img id="uploadedPhoto" class="uploaded-photo" style="display: none;">
+                </div>
+
+                <!-- Frame Selection -->
+                <div class="frame-selection">
+                    <h3 class="frame-title">Choose a Frame:</h3>
+                    <div class="frames-grid">
+                        <div class="frame-option active" data-frame="hearts">
+                            <div class="frame-preview frame-hearts">
+                                <span>❤️</span>
+                            </div>
+                            <p>Hearts</p>
+                        </div>
+                        <div class="frame-option" data-frame="flowers">
+                            <div class="frame-preview frame-flowers">
+                                <span>🌸</span>
+                            </div>
+                            <p>Flowers</p>
+                        </div>
+                        <div class="frame-option" data-frame="stars">
+                            <div class="frame-preview frame-stars">
+                                <span>⭐</span>
+                            </div>
+                            <p>Stars</p>
+                        </div>
+                        <div class="frame-option" data-frame="cute">
+                            <div class="frame-preview frame-cute">
+                                <span>🎀</span>
+                            </div>
+                            <p>Bows</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Save Photo Button -->
+                <button class="save-photo-btn" id="savePhotoBtn">
+                    💝 Save Memory 💝
+                </button>
+
+                <!-- Photos Gallery -->
+                <div class="photos-gallery" id="photosGallery">
+                    <!-- Photos will be dynamically added here -->
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Letter Form Modal -->
+    <div class="modal" id="letterModal">
+        <div class="modal-content letter-form-modal">
+            <button class="modal-close" id="closeModalBtn">×</button>
+            <h2 class="modal-title">✍️ Write Your Love Letter</h2>
+            
+            <form id="letterForm">
+                <div class="form-group">
+                    <label for="letterTitle">Letter Title 💌</label>
+                    <input type="text" id="letterTitle" placeholder="e.g., My Dearest Valentine" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="letterExcerpt">Short Description 💭</label>
+                    <input type="text" id="letterExcerpt" placeholder="A brief preview of your letter..." required>
+                </div>
+
+                <div class="form-group">
+                    <label for="letterRecipient">To 💕</label>
+                    <input type="text" id="letterRecipient" placeholder="Your loved one's name" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="letterContent">Your Message 💖</label>
+                    <textarea id="letterContent" rows="8" placeholder="Pour your heart out..." required></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="letterAuthor">From ✨</label>
+                    <input type="text" id="letterAuthor" placeholder="Your name" required>
+                </div>
+
+                <button type="submit" class="submit-btn">
+                    💕 Send Letter 💕
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Read Letter Modal -->
+    <div class="modal" id="readLetterModal">
+        <div class="modal-content read-letter-modal">
+            <button class="modal-close" id="closeReadModalBtn">×</button>
+            <div class="letter-envelope">
+                <div class="letter-paper">
+                    <div class="letter-header">
+                        <h2 class="letter-paper-title" id="readLetterTitle"></h2>
+                        <p class="letter-meta">To: <span id="readLetterRecipient"></span></p>
+                    </div>
+                    <div class="letter-body" id="readLetterContent"></div>
+                    <div class="letter-footer">
+                        <p class="letter-signature">With love,<br><span id="readLetterAuthor"></span></p>
+                        <p class="letter-date" id="readLetterDate"></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Loading Spinner -->
+    <div class="loading" id="loading" style="display: none;">
+        <div class="spinner"></div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
